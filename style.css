@@ -921,3 +921,255 @@ font-size:32px;
 }
 
 }
+/* =====================================================
+                    SERVICES PAGE CSS
+===================================================== */
+
+/* Hero */
+
+.services-hero {
+  height: 60vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.65), rgba(0, 120, 212, 0.55)),
+    url("https://images.unsplash.com/photo-1460317442991-0ec209397118?auto=format&fit=crop&w=1600&q=80")
+      center/cover no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.services-overlay {
+  color: white;
+  animation: serviceFade 1.2s ease;
+}
+
+.services-overlay h1 {
+  font-size: 65px;
+  margin-bottom: 20px;
+}
+
+.services-overlay p {
+  font-size: 22px;
+  color: #eee;
+}
+
+@keyframes serviceFade {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Services */
+
+.services-section {
+
+  padding: 90px 8%;
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 35px;
+
+  background: #f8f9fa;
+
+}
+
+.service-card {
+
+  background: white;
+
+  border-radius: 20px;
+
+  padding: 40px 30px;
+
+  text-align: center;
+
+  transition: .4s;
+
+  box-shadow: 0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.service-card:hover {
+
+  transform: translateY(-15px);
+
+  background: #0078d4;
+
+  color: white;
+
+  box-shadow: 0 20px 40px rgba(0,120,212,.25);
+
+}
+
+.service-card i {
+
+  font-size: 60px;
+
+  color: #0078d4;
+
+  margin-bottom: 20px;
+
+  transition: .4s;
+
+}
+
+.service-card:hover i {
+
+  color: #fff;
+
+  transform: rotateY(360deg);
+
+}
+
+.service-card h3 {
+
+  font-size: 28px;
+
+  margin-bottom: 15px;
+
+}
+
+.service-card p {
+
+  line-height: 1.8;
+
+}
+
+/* Process */
+
+.process {
+
+  padding: 90px 8%;
+
+  background: white;
+
+  text-align: center;
+
+}
+
+.process h2 {
+
+  font-size: 42px;
+
+  color: #0078d4;
+
+  margin-bottom: 50px;
+
+}
+
+.process-container {
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+
+  gap: 30px;
+
+}
+
+.process-box {
+
+  background: #f8f9fa;
+
+  border-radius: 20px;
+
+  padding: 40px 25px;
+
+  transition: .4s;
+
+  position: relative;
+
+}
+
+.process-box:hover {
+
+  transform: translateY(-12px);
+
+}
+
+.process-box span {
+
+  width: 70px;
+
+  height: 70px;
+
+  display: flex;
+
+  justify-content: center;
+
+  align-items: center;
+
+  margin: auto;
+
+  border-radius: 50%;
+
+  background: #0078d4;
+
+  color: white;
+
+  font-size: 28px;
+
+  font-weight: bold;
+
+  margin-bottom: 25px;
+
+  transition: .4s;
+
+}
+
+.process-box:hover span {
+
+  transform: rotate(360deg);
+
+  background: #00bfff;
+
+}
+
+.process-box h3 {
+
+  margin-bottom: 15px;
+
+  font-size: 26px;
+
+}
+
+.process-box p {
+
+  color: #666;
+
+  line-height: 1.8;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.services-overlay h1{
+
+font-size:42px;
+
+}
+
+.services-overlay p{
+
+font-size:18px;
+
+}
+
+.process h2{
+
+font-size:32px;
+
+}
+
+}

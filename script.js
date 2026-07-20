@@ -299,3 +299,114 @@ if (aboutPage) {
     });
 
 }
+/* ==========================================
+        SERVICES PAGE JAVASCRIPT
+========================================== */
+
+const servicesPage = document.querySelector(".services-hero");
+
+if (servicesPage) {
+
+    // ==========================
+    // Scroll Reveal Animation
+    // ==========================
+
+    const serviceCards = document.querySelectorAll(
+        ".service-card, .process-box"
+    );
+
+    serviceCards.forEach(card => {
+
+        card.style.opacity = "0";
+        card.style.transform = "translateY(80px)";
+        card.style.transition = "all 0.8s ease";
+
+    });
+
+    function revealServices() {
+
+        serviceCards.forEach(card => {
+
+            const top = card.getBoundingClientRect().top;
+
+            if (top < window.innerHeight - 100) {
+
+                card.style.opacity = "1";
+                card.style.transform = "translateY(0)";
+
+            }
+
+        });
+
+    }
+
+    window.addEventListener("scroll", revealServices);
+
+    revealServices();
+
+
+    // ==========================
+    // Hover Animation
+    // ==========================
+
+    serviceCards.forEach(card => {
+
+        card.addEventListener("mouseenter", () => {
+
+            card.style.transform = "translateY(-12px) scale(1.03)";
+
+        });
+
+        card.addEventListener("mouseleave", () => {
+
+            card.style.transform = "translateY(0) scale(1)";
+
+        });
+
+    });
+
+
+    // ==========================
+    // Hero Fade Effect
+    // ==========================
+
+    const heroContent = document.querySelector(".services-overlay");
+
+    if (heroContent) {
+
+        heroContent.style.opacity = "0";
+        heroContent.style.transform = "translateY(50px)";
+
+        setTimeout(() => {
+
+            heroContent.style.transition = "all 1s ease";
+            heroContent.style.opacity = "1";
+            heroContent.style.transform = "translateY(0)";
+
+        }, 200);
+
+    }
+
+
+    // ==========================
+    // Process Number Rotation
+    // ==========================
+
+    document.querySelectorAll(".process-box span").forEach(number => {
+
+        number.addEventListener("mouseenter", () => {
+
+            number.style.transform = "rotate(360deg) scale(1.1)";
+            number.style.transition = "0.5s";
+
+        });
+
+        number.addEventListener("mouseleave", () => {
+
+            number.style.transform = "rotate(0deg) scale(1)";
+
+        });
+
+    });
+
+}
