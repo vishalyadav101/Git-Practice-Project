@@ -304,3 +304,281 @@ h1 {
     font-size: 28px;
   }
 }
+/* =====================================================
+                    HOME PAGE CSS
+===================================================== */
+
+/* Hero Section */
+
+.hero {
+  height: 100vh;
+  background: linear-gradient(rgba(15, 32, 39, 0.6), rgba(44, 83, 100, 0.7)),
+    url("https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1600&q=80")
+      center/cover no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: "";
+
+  position: absolute;
+
+  width: 200%;
+  height: 200%;
+
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.12) 2px,
+    transparent 2px
+  );
+
+  background-size: 80px 80px;
+
+  animation: moveBg 25s linear infinite;
+}
+
+@keyframes moveBg {
+  from {
+    transform: translate(0, 0);
+  }
+
+  to {
+    transform: translate(-250px, -250px);
+  }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+
+  max-width: 850px;
+
+  animation: heroFade 1.5s ease;
+}
+
+@keyframes heroFade {
+  from {
+    opacity: 0;
+    transform: translateY(60px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content h4 {
+  font-size: 22px;
+  letter-spacing: 3px;
+  color: #00e5ff;
+}
+
+.hero-content h1 {
+  font-size: 70px;
+  margin: 15px 0;
+}
+
+.hero-content h2 {
+  font-size: 35px;
+  color: #ffd700;
+  margin-bottom: 20px;
+}
+
+.hero-content p {
+  font-size: 20px;
+  line-height: 1.8;
+  color: #eee;
+  margin-bottom: 35px;
+}
+
+/* Buttons */
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  text-decoration: none;
+  padding: 15px 35px;
+  border-radius: 40px;
+  background: #00bfff;
+  color: white;
+  font-weight: bold;
+  transition: 0.4s;
+}
+
+.btn:hover {
+  background: white;
+  color: #0078d4;
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(0, 191, 255, 0.4);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 2px solid white;
+}
+
+.btn-outline:hover {
+  background: white;
+  color: #0078d4;
+}
+
+/* ===========================
+        FEATURES
+=========================== */
+
+.features {
+  padding: 90px 8%;
+
+  display: grid;
+
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+
+  gap: 35px;
+
+  background: #f8f9fa;
+}
+
+.feature-card {
+  background: white;
+
+  padding: 40px 30px;
+
+  border-radius: 20px;
+
+  text-align: center;
+
+  transition: 0.4s;
+
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.feature-card:hover {
+  transform: translateY(-15px);
+
+  box-shadow: 0 20px 40px rgba(0, 120, 212, 0.2);
+}
+
+.feature-card i {
+  font-size: 60px;
+
+  color: #0078d4;
+
+  margin-bottom: 25px;
+
+  transition: 0.4s;
+}
+
+.feature-card:hover i {
+  transform: rotateY(360deg);
+
+  color: #00bfff;
+}
+
+.feature-card h3 {
+  font-size: 28px;
+
+  margin-bottom: 15px;
+}
+
+.feature-card p {
+  color: #666;
+
+  line-height: 1.8;
+}
+
+/* ===========================
+          ABOUT
+=========================== */
+
+.about-home {
+  padding: 90px 10%;
+
+  background: white;
+}
+
+.about-text {
+  max-width: 900px;
+
+  margin: auto;
+
+  text-align: center;
+}
+
+.about-text h2 {
+  font-size: 42px;
+
+  color: #0078d4;
+
+  margin-bottom: 25px;
+}
+
+.about-text p {
+  font-size: 19px;
+
+  color: #555;
+
+  line-height: 1.9;
+
+  margin-bottom: 30px;
+}
+
+.about-text ul {
+  list-style: none;
+}
+
+.about-text ul li {
+  font-size: 20px;
+
+  padding: 12px 0;
+
+  transition: 0.3s;
+}
+
+.about-text ul li:hover {
+  color: #0078d4;
+
+  transform: translateX(10px);
+}
+
+/* ===========================
+      RESPONSIVE
+=========================== */
+
+@media (max-width:768px) {
+
+.hero-content h1{
+font-size:48px;
+}
+
+.hero-content h2{
+font-size:28px;
+}
+
+.hero-content p{
+font-size:17px;
+}
+
+.hero-buttons{
+flex-direction:column;
+align-items:center;
+}
+
+.about-text h2{
+font-size:32px;
+}
+
+}
