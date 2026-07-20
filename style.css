@@ -582,3 +582,342 @@ font-size:32px;
 }
 
 }
+/* =====================================================
+                    ABOUT PAGE CSS
+===================================================== */
+
+/* Hero Section */
+
+.about-hero{
+    height:60vh;
+    background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.6)),
+    url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80")
+    center/cover no-repeat;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.about-overlay{
+    color:#fff;
+    animation:fadeAbout 1.3s ease;
+}
+
+.about-overlay h1{
+    font-size:65px;
+    margin-bottom:20px;
+}
+
+.about-overlay p{
+    font-size:22px;
+    color:#ddd;
+}
+
+@keyframes fadeAbout{
+
+from{
+opacity:0;
+transform:translateY(60px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+/* Company Section */
+
+.company{
+
+padding:90px 8%;
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(350px,1fr));
+
+gap:50px;
+
+align-items:center;
+
+background:#fff;
+
+}
+
+.company-image img{
+
+width:100%;
+
+border-radius:20px;
+
+box-shadow:0 15px 35px rgba(0,0,0,.2);
+
+transition:.5s;
+
+}
+
+.company-image img:hover{
+
+transform:scale(1.05);
+
+}
+
+.company-content h2{
+
+font-size:42px;
+
+color:#0078d4;
+
+margin-bottom:20px;
+
+}
+
+.company-content p{
+
+font-size:18px;
+
+line-height:1.9;
+
+color:#555;
+
+margin-bottom:20px;
+
+}
+
+/* Mission */
+
+.mission{
+
+padding:80px 10%;
+
+text-align:center;
+
+background:#f8f9fa;
+
+}
+
+.mission h2{
+
+font-size:42px;
+
+color:#0078d4;
+
+margin-bottom:25px;
+
+}
+
+.mission p{
+
+max-width:900px;
+
+margin:auto;
+
+font-size:20px;
+
+line-height:1.9;
+
+color:#555;
+
+}
+
+/* Why Choose Us */
+
+.why-us{
+
+padding:90px 8%;
+
+background:#fff;
+
+text-align:center;
+
+}
+
+.why-us h2{
+
+font-size:42px;
+
+margin-bottom:50px;
+
+color:#0078d4;
+
+}
+
+.why-container{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+
+gap:30px;
+
+}
+
+.why-card{
+
+background:#f8f9fa;
+
+padding:40px;
+
+border-radius:20px;
+
+transition:.4s;
+
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+
+}
+
+.why-card:hover{
+
+transform:translateY(-15px);
+
+background:#0078d4;
+
+color:#fff;
+
+}
+
+.why-card i{
+
+font-size:55px;
+
+margin-bottom:20px;
+
+color:#0078d4;
+
+transition:.4s;
+
+}
+
+.why-card:hover i{
+
+color:#fff;
+
+transform:rotateY(360deg);
+
+}
+
+.why-card h3{
+
+font-size:36px;
+
+margin-bottom:10px;
+
+}
+
+/* Team */
+
+.team{
+
+padding:90px 8%;
+
+background:#f4f4f4;
+
+text-align:center;
+
+}
+
+.team h2{
+
+font-size:42px;
+
+margin-bottom:50px;
+
+color:#0078d4;
+
+}
+
+.team-container{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+gap:35px;
+
+}
+
+.team-card{
+
+background:#fff;
+
+padding:40px;
+
+border-radius:20px;
+
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+
+transition:.4s;
+
+}
+
+.team-card:hover{
+
+transform:translateY(-12px);
+
+}
+
+.team-card i{
+
+font-size:90px;
+
+color:#0078d4;
+
+margin-bottom:20px;
+
+transition:.4s;
+
+}
+
+.team-card:hover i{
+
+transform:scale(1.1);
+
+color:#00bfff;
+
+}
+
+.team-card h3{
+
+font-size:28px;
+
+margin-bottom:10px;
+
+}
+
+.team-card p{
+
+color:#666;
+
+font-size:18px;
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.about-overlay h1{
+
+font-size:42px;
+
+}
+
+.about-overlay p{
+
+font-size:18px;
+
+}
+
+.company-content h2,
+.mission h2,
+.why-us h2,
+.team h2{
+
+font-size:32px;
+
+}
+
+}

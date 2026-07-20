@@ -166,3 +166,136 @@ if (hero) {
     });
 
 }
+/* ==========================================
+        ABOUT PAGE JAVASCRIPT
+========================================== */
+
+const aboutPage = document.querySelector(".about-hero");
+
+if (aboutPage) {
+
+    // ==========================
+    // Scroll Reveal Animation
+    // ==========================
+
+    const revealElements = document.querySelectorAll(
+        ".company, .mission, .why-card, .team-card"
+    );
+
+    function revealOnScroll() {
+
+        revealElements.forEach((element) => {
+
+            const top = element.getBoundingClientRect().top;
+
+            if (top < window.innerHeight - 100) {
+
+                element.style.opacity = "1";
+                element.style.transform = "translateY(0)";
+            }
+
+        });
+
+    }
+
+    revealElements.forEach((element) => {
+
+        element.style.opacity = "0";
+        element.style.transform = "translateY(80px)";
+        element.style.transition = "all 0.8s ease";
+
+    });
+
+    window.addEventListener("scroll", revealOnScroll);
+
+    revealOnScroll();
+
+    // ==========================
+    // Animated Counter
+    // ==========================
+
+    const counters = document.querySelectorAll(".why-card h3");
+
+    let counterStarted = false;
+
+    function startCounter() {
+
+        if (counterStarted) return;
+
+        const section = document.querySelector(".why-us");
+
+        if (!section) return;
+
+        const top = section.getBoundingClientRect().top;
+
+        if (top < window.innerHeight - 100) {
+
+            counterStarted = true;
+
+            counters.forEach(counter => {
+
+                const targetText = counter.innerText;
+
+                const target = parseInt(targetText);
+
+                if (isNaN(target)) return;
+
+                let count = 0;
+
+                const speed = Math.max(10, Math.floor(2000 / target));
+
+                const update = () => {
+
+                    if (count < target) {
+
+                        count++;
+
+                        if (targetText.includes("+")) {
+                            counter.innerText = count + "+";
+                        } else {
+                            counter.innerText = count;
+                        }
+
+                        setTimeout(update, speed);
+
+                    } else {
+
+                        counter.innerText = targetText;
+
+                    }
+
+                };
+
+                update();
+
+            });
+
+        }
+
+    }
+
+    window.addEventListener("scroll", startCounter);
+
+    startCounter();
+
+    // ==========================
+    // Team Card Hover Effect
+    // ==========================
+
+    document.querySelectorAll(".team-card").forEach(card => {
+
+        card.addEventListener("mouseenter", () => {
+
+            card.style.transform = "translateY(-15px) scale(1.03)";
+
+        });
+
+        card.addEventListener("mouseleave", () => {
+
+            card.style.transform = "translateY(0) scale(1)";
+
+        });
+
+    });
+
+}
