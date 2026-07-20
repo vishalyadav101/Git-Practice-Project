@@ -443,3 +443,70 @@ if (contactForm) {
     });
 
 }
+/* ===========================
+        LOGIN PAGE
+=========================== */
+
+const loginForm = document.getElementById("loginForm");
+const loginPassword = document.getElementById("loginPassword");
+const togglePassword = document.getElementById("togglePassword");
+
+if (togglePassword && loginPassword) {
+
+    togglePassword.addEventListener("click", () => {
+
+        if (loginPassword.type === "password") {
+
+            loginPassword.type = "text";
+            togglePassword.innerHTML = '<i class="fa-solid fa-eye-slash"></i>';
+
+        } else {
+
+            loginPassword.type = "password";
+            togglePassword.innerHTML = '<i class="fa-solid fa-eye"></i>';
+
+        }
+
+    });
+
+}
+
+if (loginForm) {
+
+    loginForm.addEventListener("submit", function (e) {
+
+        e.preventDefault();
+
+        const email = document.getElementById("loginEmail").value.trim();
+        const password = loginPassword.value.trim();
+
+        if (email === "" || password === "") {
+
+            alert("Please fill in all fields.");
+            return;
+
+        }
+
+        // Basic Email Validation
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+
+            alert("Please enter a valid email address.");
+            return;
+
+        }
+
+        // Success Message
+        alert("Login Successful! Welcome Back.");
+
+        // Reset Form
+        loginForm.reset();
+
+        // Hide Password Again
+        loginPassword.type = "password";
+        togglePassword.innerHTML = '<i class="fa-solid fa-eye"></i>';
+
+    });
+
+}

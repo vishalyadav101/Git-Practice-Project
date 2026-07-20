@@ -1,67 +1,70 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | CodeHub</title>
+
+    <title>Login | Git Practice</title>
 
     <link rel="stylesheet" href="style.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
-
     <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
 
     <!-- Navbar -->
 
-    <nav class="navbar">
+    <nav>
 
-        <div class="logo">CodeHub</div>
-
-        <ul class="nav-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="login.html" class="active">Login</a></li>
-        </ul>
-
-        <div class="menu-btn">
-            <i class="fa-solid fa-bars"></i>
+        <div class="logo">
+            <h2>Git Practice</h2>
         </div>
+
+        <ul>
+            <li><a href="Home.html">Home</a></li>
+            <li><a href="About.html">About</a></li>
+            <li><a href="Services.html">Services</a></li>
+            <li><a href="Contact.html">Contact</a></li>
+            <li><a href="Login.html" class="active">Login</a></li>
+            <li><a href="Register.html">Register</a></li>
+        </ul>
 
     </nav>
 
-    <!-- Login -->
+    <!-- Login Section -->
 
     <section class="login-section">
-
-        <div class="circle c1"></div>
-        <div class="circle c2"></div>
 
         <div class="login-box">
 
             <h1>Welcome Back</h1>
 
-            <p>Login to continue</p>
+            <p>Login to your account</p>
 
             <form id="loginForm">
 
                 <div class="input-box">
+
                     <i class="fa-solid fa-envelope"></i>
-                    <input type="email" id="email" placeholder="Email Address">
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your Email">
+
                 </div>
 
                 <div class="input-box">
 
                     <i class="fa-solid fa-lock"></i>
 
-                    <input type="password" id="password" placeholder="Password">
+                    <input
+                        type="password"
+                        id="loginPassword"
+                        placeholder="Enter your Password">
 
                     <span id="togglePassword">
                         <i class="fa-solid fa-eye"></i>
@@ -69,20 +72,24 @@
 
                 </div>
 
-                <button type="submit">Login</button>
-
-                <div class="extra">
-
-                    <a href="#">Forgot Password?</a>
-
-                    <p>
-                        Don't have an account?
-                        <a href="register.html">Register</a>
-                    </p>
-
-                </div>
+                <button type="submit">
+                    Login
+                </button>
 
             </form>
+
+            <div class="login-links">
+
+                <a href="#">Forgot Password?</a>
+
+                <p>
+                    Don't have an account?
+
+                    <a href="Register.html">Register</a>
+
+                </p>
+
+            </div>
 
         </div>
 
@@ -91,15 +98,68 @@
     <!-- Footer -->
 
     <footer class="footer">
-
         <div class="particles"></div>
 
-        <div class="footer-content">
+        <div class="footer-container">
 
-            <h2>CodeHub</h2>
+            <div class="footer-box">
 
-            <p>Creating Modern Websites using HTML CSS JavaScript</p>
+                <h2>Dream Homes</h2>
 
+                <p>
+                    Find your dream property with trusted experts.
+                    Buy, Rent and Sell properties with confidence.
+                </p>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h2>Quick Links</h2>
+
+                <a href="Home.html">Home</a>
+                <a href="Services.html">Properties</a>
+                <a href="About.html">About</a>
+                <a href="Contact.html">Contact</a>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h2>Contact</h2>
+
+                <p><i class="fa-solid fa-location-dot"></i> Pune, India</p>
+
+                <p><i class="fa-solid fa-phone"></i> +91 9876543210</p>
+
+                <p><i class="fa-solid fa-envelope"></i> info@dreamhomes.com</p>
+
+            </div>
+
+            <div class="footer-box">
+
+                <h2>Follow Us</h2>
+
+                <div class="social-icons">
+
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+
+                    <a href="#"><i class="fab fa-linkedin-in"></i></a>
+
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+
+                    <a href="#"><i class="fab fa-github"></i></a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 Dream Homes | Designed with ❤️
         </div>
 
     </footer>
@@ -107,5 +167,4 @@
     <script src="script.js"></script>
 
 </body>
-
 </html>
