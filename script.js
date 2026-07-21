@@ -1,3 +1,44 @@
+/* Landing Button Animation */
+
+const exploreBtn = document.querySelector(".explore-btn");
+
+if (exploreBtn) {
+
+    exploreBtn.addEventListener("mouseenter", () => {
+
+        exploreBtn.style.transform = "scale(1.08)";
+
+    });
+
+    exploreBtn.addEventListener("mouseleave", () => {
+
+        exploreBtn.style.transform = "scale(1)";
+
+    });
+
+}
+
+/*========== WHY CHOOSE US ANIMATION ==========*/
+
+const cards = document.querySelectorAll(".choose-card");
+
+cards.forEach(card => {
+
+    card.addEventListener("mouseenter", () => {
+
+        card.style.transform = "translateY(-10px)";
+
+    });
+
+    card.addEventListener("mouseleave", () => {
+
+        card.style.transform = "translateY(0)";
+
+    });
+
+});
+
+
 // Footer JS
 
 const particles = document.querySelector(".particles");
@@ -506,6 +547,98 @@ if (loginForm) {
         // Hide Password Again
         loginPassword.type = "password";
         togglePassword.innerHTML = '<i class="fa-solid fa-eye"></i>';
+
+    });
+
+}
+/* ================= REGISTER PAGE ================= */
+
+const registerForm = document.getElementById("registerForm");
+
+if(registerForm){
+
+    const password = document.getElementById("password");
+    const confirmPassword = document.getElementById("confirmPassword");
+
+    const togglePassword = document.getElementById("togglePasswordRegister");
+    const toggleConfirm = document.getElementById("toggleConfirmPassword");
+
+    togglePassword.addEventListener("click",()=>{
+
+        if(password.type==="password"){
+
+            password.type="text";
+            togglePassword.innerHTML='<i class="fa-solid fa-eye-slash"></i>';
+
+        }else{
+
+            password.type="password";
+            togglePassword.innerHTML='<i class="fa-solid fa-eye"></i>';
+
+        }
+
+    });
+
+    toggleConfirm.addEventListener("click",()=>{
+
+        if(confirmPassword.type==="password"){
+
+            confirmPassword.type="text";
+            toggleConfirm.innerHTML='<i class="fa-solid fa-eye-slash"></i>';
+
+        }else{
+
+            confirmPassword.type="password";
+            toggleConfirm.innerHTML='<i class="fa-solid fa-eye"></i>';
+
+        }
+
+    });
+
+    registerForm.addEventListener("submit",function(e){
+
+        e.preventDefault();
+
+        const fullName=document.getElementById("fullname").value.trim();
+        const email=document.getElementById("email").value.trim();
+        const username=document.getElementById("username").value.trim();
+
+        const message=document.getElementById("registerMessage");
+
+        if(fullName==="" || email==="" || username===""){
+
+            message.style.color="red";
+            message.innerHTML="Please fill all fields.";
+            return;
+
+        }
+
+        if(password.value.length<6){
+
+            message.style.color="red";
+            message.innerHTML="Password must be at least 6 characters.";
+            return;
+
+        }
+
+        if(password.value!==confirmPassword.value){
+
+            message.style.color="red";
+            message.innerHTML="Passwords do not match.";
+            return;
+
+        }
+
+        message.style.color="green";
+        message.innerHTML="Registration Successful!";
+
+        registerForm.reset();
+
+        setTimeout(function(){
+
+            message.innerHTML="";
+
+        },3000);
 
     });
 
